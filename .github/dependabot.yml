@@ -34,6 +34,10 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # The JDK is encoded in the tag suffix (3.9-eclipse-temurin-21), which Dependabot reads
+      # as a minor bump. The floating 3.9 tag already picks up Maven patches on rebuild, so the
+      # build image stays on the project's Java 21 and is upgraded by hand with the runtime.
+      - dependency-name: "maven"
 
   - package-ecosystem: github-actions
     directory: /
