@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/n3h4a/ExamGrid/actions/workflows/ci.yml"><img src="https://github.com/n3h4a/ExamGrid/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/n3h4a/ExamGrid/actions/workflows/ci.yml"><img src="https://github.com/n3h4a/ExamGrid/actions/workflows/ci.yml/badge.svg?branch=main&event=push" alt="CI"></a>
   <img src="https://img.shields.io/badge/Java-21-1f3a5f" alt="Java 21">
   <img src="https://img.shields.io/badge/Spring%20Boot-4.1-1f3a5f" alt="Spring Boot 4.1">
   <img src="https://img.shields.io/badge/React-19-1f3a5f" alt="React 19">
