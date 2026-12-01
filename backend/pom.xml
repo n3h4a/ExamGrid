@@ -15,10 +15,10 @@
     <description>REST API: imports, scheduling runs, publishing and portals</description>
 
     <properties>
-        <springdoc.version>3.2.0</springdoc.version>
+        <springdoc.version>3.2.1</springdoc.version>
         <commons-csv.version>1.14.1</commons-csv.version>
         <poi.version>5.5.1</poi.version>
-        <openpdf.version>3.0.5</openpdf.version>
+        <openpdf.version>3.0.6</openpdf.version>
     </properties>
 
     <dependencies>
