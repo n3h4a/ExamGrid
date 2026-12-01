@@ -336,7 +336,7 @@ never in a public issue.
 | [`tools/`](tools) | Scripts that regenerate the banner and every screenshot |
 | [`docs/`](docs/README.md) | Architecture, data model, algorithms, technology choices, ADRs, API, security, testing, benchmarks, deployment |
 | [`PROJECT_OVERVIEW.md`](PROJECT_OVERVIEW.md) | The project bible: the complete engineering handbook and handover document, the single source of truth |
-| [`.github/`](.github) | CI workflow, Dependabot, issue and pull-request templates, code owners, security policy |
+| [`.github/`](.github) | CI workflow, issue and pull-request templates, code owners, security policy |
 
 ## Author
 

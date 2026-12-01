@@ -177,7 +177,7 @@ What future versions could become (none of this is implemented; see
 | **v1.0.0 git tag and GitHub release** | Not created. Pushing tags from the development environment returned HTTP 403, so the owner must create the release in the GitHub UI. The `CHANGELOG.md` link to `releases/tag/v1.0.0` is broken until then |
 | **Private vulnerability reporting** | Must be enabled in repository settings; SECURITY.md relies on it |
 | **Repository metadata** | Description, topics and the social preview upload are set in GitHub settings by the owner. Suggested text is in [section 22](#22-resume-summary) |
-| **Open Dependabot PRs** | #18–#21 (grouped Maven, npm, Actions and base-image updates). Not merged; see the Dependabot policy in [section 23](#23-developer-onboarding) |
+| **Dependency updates** | Dependabot is turned off; updates are applied by hand. See the dependency update policy in [section 23](#23-developer-onboarding) |
 
 ### Currently blocked
 
@@ -536,7 +536,7 @@ Dockerfiles. The long-form rationale is in [`docs/technology.md`](docs/technolog
 | **Nginx** | 1.27 | SPA serving, headers, proxy, SSE settings | Serving the SPA from Spring | Another container | Caddy alone could replace it |
 | **Caddy** | 2.8 | Automatic HTTPS on a VM | Traefik, Nginx with certbot | — | A cloud load balancer |
 | **GitHub Actions + GHCR** | — | CI next to the code; images in the same account | GitLab CI, CircleCI | Vendor lock-in to GitHub | — |
-| **Dependabot** | — | Grouped monthly minor and patch updates | Renovate | — | Renovate for finer control |
+| **Dependabot** | — | Was used for grouped minor and patch updates; turned off because its PRs added a second author and review e-mails to a single-maintainer repository | Renovate | Updates are now manual | Re-enable, or Renovate, if the project gains maintainers |
 | **k6** | used v0.57 | Scriptable load tests with thresholds | Gatling, JMeter | Ran on the same VM as the system under test | — |
 | **Playwright** | 1.63 (tools) | Screenshots and the walkthrough recording from the real UI | Puppeteer | — | Could become CI end-to-end tests |
 | **Render** | blueprint | Free-tier demo hosting | Fly.io, Railway | Free services sleep; ephemeral disk | Any container host |
@@ -1542,8 +1542,8 @@ cancel each other.
 | `frontend` | Node 22 → `npm ci` → lint → typecheck → `test:coverage` → coverage summary → build |
 | `images` (matrix: api, web) | Needs both jobs above → buildx → GHCR login → metadata (`latest` on the default branch, `sha-…`) → build, and push only on pushes to `main`; GHA cache |
 
-Dependabot (`.github/dependabot.yml`): monthly; grouped minor and patch updates for Maven,
-npm, Docker base images and Actions; major versions ignored.
+Dependency updates are manual; Dependabot is turned off (see the dependency update policy in
+[section 23](#23-developer-onboarding)).
 
 ### 15.5 Environment variables
 
@@ -1583,7 +1583,7 @@ make web                      # UI on :5173
 | `loadtest/` | k6 scripts | `seat-search.js`, `rate-limit.js`, `README.md` (`rolls.txt` is generated and ignored) |
 | `samples/` | A small fictional dataset | `courses.csv` (24), `rooms.csv` (4), `enrolments.csv` (486 rows), `faculty.csv` (12), `README.md` |
 | `tools/` | Regenerate visual assets from the product | `brand/` (banner and social preview from HTML), `screenshots/capture.cjs` |
-| `.github/` | GitHub integration | `workflows/ci.yml`, `dependabot.yml`, `ISSUE_TEMPLATE/`, `pull_request_template.md`, `CODEOWNERS`, `SECURITY.md` |
+| `.github/` | GitHub integration | `workflows/ci.yml`, `ISSUE_TEMPLATE/`, `pull_request_template.md`, `CODEOWNERS`, `SECURITY.md` |
 | Root files | Entry points | `README.md`, `PROJECT_OVERVIEW.md` (this file), `CONTRIBUTING.md`, `CHANGELOG.md`, `LICENSE` (MIT, n3h4a), `Makefile`, `pom.xml` (parent), `docker-compose.yml`, `docker-compose.full.yml`, `render.yaml`, `.env.example`, `.editorconfig`, `.gitattributes`, `.gitignore`, `.dockerignore` |
 
 ---
@@ -1674,7 +1674,6 @@ No bug reports are open. These are the known issues, by kind.
 |---|---|---|
 | `docker-compose.yml` (dev) and `docker-compose.full.yml` (demo) share the Compose project name `examgrid` and the `postgres` service and volume | Running `make infra` after `make up` reuses or recreates the same Postgres container and data; the dev and demo stacks are not isolated | Run one stack at a time (`make down` first). Fix: give the dev file its own `name:` or volume |
 | The CHANGELOG links to the `v1.0.0` release, which does not exist yet | Broken link | The owner creates the release in GitHub |
-| GitHub Actions warns that `actions/checkout@v4`, `setup-java@v4` and `upload-artifact@v4` target the deprecated Node 20 runtime | Warnings only; jobs pass | Accept Dependabot's grouped Actions update (PR #19) after review |
 | The Users page cannot change roles or reset passwords | Admins must use the API (`PATCH /api/users/{id}`) | Add the UI controls |
 
 ### Limitations
@@ -1726,8 +1725,6 @@ None of these are implemented.
 2. Isolate the dev and demo Compose stacks (separate project name or volume).
 3. Role change and password reset in the Users page.
 4. Frontend tests for the remaining screens; a Playwright end-to-end job in CI.
-5. Review and merge the grouped Dependabot updates (#18–#21), including the Node 24
-   versions of the Actions.
 
 ### Medium priority
 
@@ -1949,12 +1946,12 @@ level for every behaviour change ([section 14](#14-testing)).
 CI publishes images from `main`; deploy them with [section 15](#15-deployment). Never deploy the
 demo credentials.
 
-### Dependabot policy
+### Dependency update policy
 
-Grouped minor and patch updates arrive monthly. Review the changelog, run `make test` (CI does
-this on the PR), and merge only when green. Merging a bot PR adds `dependabot[bot]` to the
-history. If the owner wants a single-author history, apply the version bumps manually in an
-`n3h4a` commit and close the PR. Major upgrades are planned work, not bot PRs.
+Dependabot is turned off, so the history keeps a single author and no bot review requests are
+sent. Every few months, bump minor and patch versions by hand (Maven, npm, Docker base images,
+Actions) in an `n3h4a` commit, run `make test`, and merge only when CI is green. Keep the backend
+build image on the project's Java version. Major upgrades are planned work.
 
 ---
 
